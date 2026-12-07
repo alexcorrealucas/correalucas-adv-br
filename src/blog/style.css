@@ -103,6 +103,7 @@ nav.main a.active{color:var(--gold-dark)}
 .article h2{margin:38px 0 14px}
 .article h3{margin:28px 0 10px}
 .article p{margin-bottom:16px}
+.article>p{text-align:justify;hyphens:auto}
 .article ul,.article ol{margin:0 0 18px;padding-left:22px}
 .article li{margin-bottom:8px}
 .article li::marker{color:var(--gold-dark);font-weight:700}
