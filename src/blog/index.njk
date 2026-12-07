@@ -25,12 +25,13 @@ navAreasHref: "#areas"
             <a class="btn btn-wa btn-sm" href="{{ featured.fileSlug }}.html">Ler artigo</a>
           </div>
         </div>
-        <div class="featured-media" aria-hidden="true"><span>§</span></div>
+        {% if featured.data.cover %}<div class="featured-media"><img src="{{ featured.data.cover }}" alt="{{ featured.data.title }}" loading="lazy"></div>{% endif %}
       </article>
 
       <div class="grid">
         {% for post in collections.posts %}
         <article class="card">
+          {% if post.data.cover %}<div class="card-media"><img src="{{ post.data.cover }}" alt="{{ post.data.title }}" loading="lazy"></div>{% endif %}
           <div class="card-body">
             <span class="card-tag">{{ post.data.category }}</span>
             <h3><a href="{{ post.fileSlug }}.html">{{ post.data.title }}</a></h3>

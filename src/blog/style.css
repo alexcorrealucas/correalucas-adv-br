@@ -78,6 +78,9 @@ nav.main a.active{color:var(--gold-dark)}
 .featured-text .card-tag{background:rgba(205,178,122,.15);border-color:rgba(205,178,122,.55);color:var(--gold-2)}
 .featured-media{background:linear-gradient(160deg,var(--navy-3),var(--navy));display:flex;align-items:center;justify-content:center;padding:40px}
 .featured-media span{font-family:"Cormorant Garamond",Georgia,serif;font-size:7rem;line-height:1;color:rgba(205,178,122,.35);font-weight:700}
+.card-media img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:var(--radius) var(--radius) 0 0}
+.featured-media{padding:0}
+.featured-media img{width:100%;height:100%;object-fit:cover;display:block}
 
 /* Areas strip */
 .areas{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
