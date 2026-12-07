@@ -1,7 +1,8 @@
 // Configuração do Eleventy (gerador do site).
-// A página inicial institucional (src/index.html), a landing page do
-// Auxílio-Acidente (src/auxilio-acidente/) e a página de produtos
-// (src/produtos/) são copiadas exatamente como estão, sem nenhuma alteração.
+// A página inicial institucional (src/index.html), as landing pages de
+// produtos (src/auxilio-acidente/ e src/auxilio-doenca-negado/) e a página
+// de produtos (src/produtos/) são copiadas exatamente como estão, sem
+// nenhuma alteração.
 // O painel do Decap CMS (src/admin/) também é copiado como está.
 // Os artigos do blog ficam em src/blog/artigos/ como arquivos Markdown
 // e são montados com o mesmo visual do blog atual.
@@ -11,6 +12,9 @@ module.exports = function (eleventyConfig) {
 
   // Copiar a landing page do Auxílio-Acidente exatamente como está.
   eleventyConfig.addPassthroughCopy("src/auxilio-acidente");
+
+  // Copiar a landing page do Auxílio-Doença Negado exatamente como está.
+  eleventyConfig.addPassthroughCopy("src/auxilio-doenca-negado");
 
   // Copiar a página de produtos exatamente como está.
   eleventyConfig.addPassthroughCopy("src/produtos");
