@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Produtos — Corrêa Lucas Advocacia | São José dos Pinhais e Curitiba</title>
+<meta name="description" content="Produtos da Corrêa Lucas Advocacia: páginas focadas em um direito ou benefício, com explicação clara e atendimento pelo WhatsApp. Conheça o Auxílio-Acidente.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="/blog/assets/logo-header.png">
+<style>
+:root{--navy:#071425;--navy-2:#0e2238;--gold:#b9975b;--gold-dark:#978254;--paper:#faf7f1;--line:#e8e0d2;--ink:#1d2b3a;--muted:#5a6b7d;--wa:#1faa55;--wa-dark:#128c4a}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Manrope,system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
+h1,h2,h3{font-family:"Cormorant Garamond",serif;color:var(--navy);line-height:1.15}
+a{text-decoration:none}
+img{max-width:100%;display:block}
+.container{max-width:1120px;margin:0 auto;padding:0 20px}
+.top-line{height:5px;background:linear-gradient(90deg,var(--navy),var(--gold),var(--navy))}
+header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:12px 0}
+.brand-logo{height:52px}
+nav.main{display:flex;gap:26px;align-items:center}
+nav.main a{color:var(--navy);font-weight:700;font-size:.95rem}
+nav.main a.active{color:var(--gold-dark);border-bottom:2px solid var(--gold)}
+.menu-btn{display:none;background:none;border:0;cursor:pointer;padding:8px}
+.menu-btn svg{width:26px;height:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;justify-content:center;font-weight:800;border-radius:10px;padding:13px 24px;font-size:.98rem;min-height:50px;border:2px solid transparent}
+.btn-wa{background:var(--wa);color:#fff;box-shadow:0 10px 24px rgba(31,170,85,.28)}
+.btn-wa:hover{background:var(--wa-dark)}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-navy:hover{background:var(--navy-2)}
+.btn-sm{min-height:44px;padding:9px 18px;font-size:.9rem}
+.hero{background:var(--navy);color:#fff;padding:56px 0}
+.hero h1{color:#fff;font-size:clamp(2rem,4.5vw,3rem);margin:14px 0 14px}
+.hero p.lead{color:#d7dee8;font-size:1.08rem;max-width:640px}
+.kicker{color:var(--gold);font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:.8rem}
+.section{padding:56px 0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:32px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card-media{aspect-ratio:16/9;overflow:hidden}
+.card-media img{width:100%;height:100%;object-fit:cover}
+.card-body{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card-tag{color:var(--gold-dark);font-weight:800;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}
+.card-body h2{font-size:1.6rem}
+.card-body p{color:var(--muted)}
+.card-body .btn{margin-top:auto;align-self:flex-start}
+.note{margin-top:28px;color:var(--muted);text-align:center}
+footer{background:#050d18;color:#c9d4e0;padding:48px 0 28px}
+.footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:32px}
+.brand-logo--footer{height:84px;margin-bottom:12px}
+footer h3{color:var(--gold);font-family:Manrope,sans-serif;font-size:1rem;margin-bottom:10px}
+footer ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+footer a{color:#c9d4e0}
+footer a:hover{color:#fff}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:32px;padding-top:20px;font-size:.86rem;text-align:center}
+.disclaimer{font-size:.86rem;color:#9fb0c2;margin-top:20px;text-align:center}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:80;display:flex;align-items:center;gap:10px;background:var(--wa);color:#fff;font-weight:800;padding:14px 18px 14px 14px;border-radius:999px;box-shadow:0 14px 32px rgba(18,140,67,.38);min-height:60px}
+.wa-float:hover{background:var(--wa-dark)}
+.wa-float svg{width:28px;height:28px;flex:0 0 auto}
+.wa-float small{display:block;font-weight:600;font-size:.76rem;opacity:.92;line-height:1.1}
+.wa-float strong{font-size:.95rem;line-height:1.1}
+@media(max-width:900px){
+  .grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  nav.main{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;align-items:flex-start;padding:16px 20px;border-bottom:1px solid var(--line);gap:14px}
+  nav.main.open{display:flex}
+  .menu-btn{display:block}
+  .header-cta{display:none}
+  .brand-logo{height:44px}
+  .wa-float small{display:none}
+}
+</style>
+</head>
+<body>
+<div class="top-line"></div>
+<header class="site">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="Corrêa Lucas Advocacia — início">
+      <img class="brand-logo" src="/blog/assets/logo-header.png" alt="Corrêa Lucas Advocacia">
+    </a>
+    <nav class="main" id="mainNav" aria-label="Navegação principal">
+      <a href="/">Início</a>
+      <a href="/#areas">Áreas de Atuação</a>
+      <a href="/produtos/" class="active">Produtos</a>
+      <a href="/blog/">Blog</a>
+      <a href="/#contato">Contato</a>
+    </nav>
+    <a class="btn btn-wa btn-sm header-cta" href="https://wa.me/5541988056672?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20de%20produtos%20da%20Corr%C3%AAa%20Lucas%20Advocacia%20e%20quero%20uma%20an%C3%A1lise%20do%20meu%20caso.%20%5BCL-PROD01%5D" target="_blank" rel="noopener">Falar no WhatsApp</a>
+    <button class="menu-btn" aria-label="Abrir menu" onclick="document.getElementById('mainNav').classList.toggle('open')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#071425" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container">
+      <p class="kicker">Corrêa Lucas Advocacia · Produtos</p>
+      <h1>Nossos produtos</h1>
+      <p class="lead">Cada produto é uma página focada em um direito ou benefício, com explicação clara e atendimento pelo WhatsApp.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid">
+        <article class="card">
+          <div class="card-media"><img src="/blog/assets/cover-auxilio-acidente.jpg" alt="Auxílio-Acidente" loading="lazy"></div>
+          <div class="card-body">
+            <span class="card-tag">Previdenciário · Benefício do INSS</span>
+            <h2>Auxílio-Acidente</h2>
+            <p>Benefício mensal de 50% do salário de benefício para quem ficou com sequela permanente após um acidente — e pode ser recebido junto com o salário.</p>
+            <a class="btn btn-wa" href="/auxilio-acidente/">Conhecer o Auxílio-Acidente</a>
+          </div>
+        </article>
+      </div>
+      <p class="note">Novos produtos serão adicionados aqui conforme novas páginas forem criadas.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <img class="brand-logo--footer" src="/blog/assets/logo-footer.png" alt="Corrêa Lucas Advocacia">
+        <p>Corrêa Lucas Advocacia<br>Assessoria Jurídica</p>
+      </div>
+      <div>
+        <h3>Links rápidos</h3>
+        <ul>
+          <li><a href="/">Início</a></li>
+          <li><a href="/#areas">Áreas de Atuação</a></li>
+          <li><a href="/produtos/">Produtos</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/#contato">Contato</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Informações</h3>
+        <ul>
+          <li>OAB/PR 109.159 · Dr. Alex Corrêa Lucas</li>
+          <li>São José dos Pinhais — PR</li>
+          <li>Curitiba — PR</li>
+          <li>Online — todo o Brasil</li>
+        </ul>
+      </div>
+    </div>
+    <p class="disclaimer">Conteúdo meramente informativo, em conformidade com o Código de Ética e Disciplina da OAB e o Provimento nº 205/2021 do Conselho Federal da OAB. Esta página não constitui promessa ou garantia de resultado: a concessão de qualquer benefício depende da análise do caso concreto, dos documentos e da avaliação do INSS ou do Poder Judiciário. Em caso de dúvida sobre o seu caso, busque orientação jurídica individual.</p>
+    <div class="footer-bottom">© 2026 Corrêa Lucas Advocacia — Todos os direitos reservados.</div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/5541988056672?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20de%20produtos%20da%20Corr%C3%AAa%20Lucas%20Advocacia.%20%5BCL-PROD01%5D" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-2-1.2 7.6 7.6 0 0 1-1.4-1.7c-.1-.3 0-.4.1-.5l.4-.4c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.5 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>
+  <span><small>Fale conosco</small><strong>WhatsApp</strong></span>
+</a>
+</body>
+</html>
