@@ -1,0 +1,48 @@
+---
+layout: layouts/base.njk
+---
+<main>
+  <div class="container">
+    <p class="breadcrumb"><a href="index.html">Blog</a> &nbsp;/&nbsp; {{ category }}</p>
+    <article class="article">
+      <p class="article-meta"><span class="card-tag">{{ category }}</span><span>{{ reading_time }}</span></p>
+      <h1>{{ title }}</h1>
+      <p class="lead">{{ lead }}</p>
+      {{ content | safe }}
+
+      <div class="cta-box">
+        <h2>{{ cta_title }}</h2>
+        <p>{{ cta_text }}</p>
+        <a class="btn btn-wa" href="https://wa.me/5541988056672?text={{ whatsapp_text | urlencode }}" target="_blank" rel="noopener">Tirar minha dúvida no WhatsApp</a>
+      </div>
+
+      <div class="author-box">
+        <img src="assets/logo-header.png" alt="Corrêa Lucas Advocacia" style="object-fit:contain;border-radius:0;width:110px;height:auto">
+        <div>
+          <strong>Dr. Alex Corrêa Lucas</strong>
+          <p>Advogado · OAB/PR 109.159 · Atuação em Direito Previdenciário, Trabalhista, Tributário e Empresarial. Atendimento em São José dos Pinhais, Curitiba e online em todo o Brasil.</p>
+        </div>
+      </div>
+
+      <p class="disclaimer">{{ disclaimer }}</p>
+    </article>
+
+    <section class="related">
+      <h2>Leia também</h2>
+      <div class="grid">
+        {% for post in collections.posts %}
+        {% if post.fileSlug != page.fileSlug %}
+        <article class="card">
+          <div class="card-body">
+            <span class="card-tag">{{ post.data.category }}</span>
+            <h3><a href="{{ post.fileSlug }}.html">{{ post.data.title }}</a></h3>
+            <p>{{ post.data.excerpt }}</p>
+            <a class="card-link" href="{{ post.fileSlug }}.html">Ler artigo →</a>
+          </div>
+        </article>
+        {% endif %}
+        {% endfor %}
+      </div>
+    </section>
+  </div>
+</main>

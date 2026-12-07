@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ meta_title or title }}</title>
+<meta name="description" content="{{ description }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="assets/logo-header.png">
+</head>
+<body>
+<div class="top-line"></div>
+<header class="site">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="Corrêa Lucas Advocacia — início">
+      <img class="brand-logo" src="assets/logo-header.png" alt="Corrêa Lucas Advocacia">
+    </a>
+    <nav class="main" id="mainNav" aria-label="Navegação principal">
+      <a href="index.html">Início</a>
+      <a href="{{ navAreasHref or 'index.html#areas' }}">Áreas de Atuação</a>
+      <a href="index.html" class="active">Blog</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a class="btn btn-wa btn-sm header-cta" href="https://wa.me/5541988056672?text=Ol%C3%A1!%20Vim%20pelo%20blog%20da%20Corr%C3%AAa%20Lucas%20Advocacia%20e%20quero%20tirar%20uma%20d%C3%BAvida.%20%5BCL-BLOG01%5D" target="_blank" rel="noopener">Falar no WhatsApp</a>
+    <button class="menu-btn" aria-label="Abrir menu" onclick="document.getElementById('mainNav').classList.toggle('open')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#071425" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+    </button>
+  </div>
+</header>
+
+{{ content | safe }}
+
+<footer id="contato">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <img class="brand-logo--footer" src="assets/logo-footer.png" alt="Corrêa Lucas Advocacia">
+        <p>Atendimento jurídico com análise individual de cada caso. Conteúdo do blog com caráter informativo, sem promessa de resultado.</p>
+      </div>
+      <div>
+        <h3>Contato</h3>
+        <ul>
+          <li><strong>Dr. Alex Corrêa Lucas</strong><br>Advogado · OAB/PR 109.159</li>
+          <li>WhatsApp: <a href="https://wa.me/5541988056672?text=Ol%C3%A1!%20Vim%20pelo%20blog%20da%20Corr%C3%AAa%20Lucas%20Advocacia.%20%5BCL-BLOG01%5D" target="_blank" rel="noopener">(41) 98805-6672</a></li>
+          <li>E-mail: <a href="mailto:adv.correalucas@gmail.com">adv.correalucas@gmail.com</a></li>
+          <li>Seg a Sex · 8h às 18h</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Onde atendemos</h3>
+        <ul>
+          <li>São José dos Pinhais — PR</li>
+          <li>Curitiba — PR</li>
+          <li>Online — todo o Brasil</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      Corrêa Lucas Advocacia · OAB/PR 109.159 · Conteúdo informativo — não substitui a análise do caso concreto.
+    </div>
+  </div>
+</footer>
+
+{% set waFloatText = whatsapp_text or "Olá! Vim pelo blog da Corrêa Lucas Advocacia e quero tirar uma dúvida. [CL-BLOG01]" %}
+<a class="wa-float" href="https://wa.me/5541988056672?text={{ waFloatText | urlencode }}" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-2-1.2 7.6 7.6 0 0 1-1.4-1.7c-.1-.3 0-.4.1-.5l.4-.4c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.5 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>
+  <span><small>Fale conosco</small><strong>WhatsApp</strong></span>
+</a>
+</body>
+</html>

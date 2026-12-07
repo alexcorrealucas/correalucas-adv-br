@@ -1,0 +1,80 @@
+---
+layout: layouts/base.njk
+title: "Blog — Corrêa Lucas Advocacia | Direito Previdenciário e mais"
+description: "Artigos e orientações da Corrêa Lucas Advocacia sobre auxílio-acidente, auxílio-doença, BPC/LOAS, revisão de aposentadoria e outros direitos. Conteúdo informativo, com análise individual pelo WhatsApp."
+navAreasHref: "#areas"
+---
+<main>
+  <section class="hero">
+    <div class="container hero-inner">
+      <p class="kicker">Corrêa Lucas Advocacia · Blog</p>
+      <h1>Entenda seus direitos</h1>
+      <p>Artigos e orientações sobre benefícios do INSS e outros direitos, escritos em linguagem simples. Se um tema parecer o seu caso, fale com o escritório pelo WhatsApp para uma análise individual.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      {% set featured = collections.posts[0] %}
+      <article class="featured">
+        <div class="featured-text">
+          <span class="card-tag">{{ featured.data.category }} · Artigo em destaque</span>
+          <h2>{{ featured.data.title }}</h2>
+          <p>{{ featured.data.featured_excerpt or featured.data.excerpt }}</p>
+          <div>
+            <a class="btn btn-wa btn-sm" href="{{ featured.fileSlug }}.html">Ler artigo</a>
+          </div>
+        </div>
+        <div class="featured-media" aria-hidden="true"><span>§</span></div>
+      </article>
+
+      <div class="grid">
+        {% for post in collections.posts %}
+        <article class="card">
+          <div class="card-body">
+            <span class="card-tag">{{ post.data.category }}</span>
+            <h3><a href="{{ post.fileSlug }}.html">{{ post.data.title }}</a></h3>
+            <p>{{ post.data.excerpt }}</p>
+            <span class="card-meta">{{ post.data.reading_time }}</span>
+            <a class="card-link" href="{{ post.fileSlug }}.html">Ler artigo →</a>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper" id="areas">
+    <div class="container">
+      <p class="kicker">Áreas de atuação</p>
+      <h2>Como o escritório pode ajudar</h2>
+      <p class="lead">Atendimento com análise individual de cada caso — sem promessa de resultado e sem atendimento em massa.</p>
+      <div class="areas" style="margin-top:36px">
+        <div class="area">
+          <h3>Previdenciário</h3>
+          <p>Auxílio-acidente, auxílio por incapacidade, aposentadorias, BPC/LOAS, pensão por morte e revisões.</p>
+        </div>
+        <div class="area">
+          <h3>Trabalhista</h3>
+          <p>Verbas rescisórias, horas extras, reconhecimento de vínculo e demais direitos do trabalhador.</p>
+        </div>
+        <div class="area">
+          <h3>Tributário</h3>
+          <p>Orientação e defesa em questões fiscais para pessoas e empresas.</p>
+        </div>
+        <div class="area">
+          <h3>Empresarial</h3>
+          <p>Assessoria jurídica para empresas, contratos e proteção do negócio.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="container">
+      <h2>Seu caso parece com um dos artigos?</h2>
+      <p>Conte o que aconteceu pelo WhatsApp. O escritório analisa sua situação e explica, com clareza, se há caminho — administrativo ou judicial.</p>
+      <a class="btn btn-wa" href="https://wa.me/5541988056672?text=Ol%C3%A1!%20Li%20um%20artigo%20no%20blog%20da%20Corr%C3%AAa%20Lucas%20Advocacia%20e%20quero%20uma%20an%C3%A1lise%20do%20meu%20caso.%20%5BCL-BLOG01%5D" target="_blank" rel="noopener">Falar com o escritório no WhatsApp</a>
+    </div>
+  </section>
+</main>

@@ -1,0 +1,37 @@
+# Painel de administração do site (Decap CMS — gratuito).
+# O login é feito com a conta do GitHub do dono do site.
+# Cada artigo salvo aqui vira um arquivo em src/blog/artigos/
+# e o Cloudflare Pages publica o site novamente sozinho.
+backend:
+  name: github
+  repo: alexcorrealucas/correalucas-adv-br
+  branch: main
+local_backend: true
+site_url: https://correalucas.adv.br
+media_folder: src/blog/assets
+public_folder: /blog/assets
+editorial_workflow: false
+collections:
+  - name: artigos
+    label: Artigos
+    folder: src/blog/artigos
+    create: true
+    slug: "{{slug}}"
+    extension: md
+    format: yaml-frontmatter
+    editor:
+      preview: true
+    fields:
+      - { label: "Título", name: "title", widget: "string", required: true, hint: "O título que aparece no topo do artigo e na lista do blog." }
+      - { label: "Data de publicação", name: "date", widget: "datetime", required: true, date_format: "YYYY-MM-DD", time_format: false, hint: "Artigos mais recentes aparecem primeiro na página do blog." }
+      - { label: "Categoria", name: "category", widget: "string", required: true, default: "Previdenciário" }
+      - { label: "Descrição (Google)", name: "description", widget: "text", required: true, hint: "O resumo que aparece no Google. Até uns 160 caracteres." }
+      - { label: "Resumo (cartão)", name: "excerpt", widget: "text", required: true, hint: "O texto curto do cartão do artigo na página do blog." }
+      - { label: "Resumo em destaque", name: "featured_excerpt", widget: "text", required: false, hint: "Só aparece se o artigo for o mais recente (destaque da página do blog). Se ficar vazio, usa o resumo do cartão." }
+      - { label: "Primeiro parágrafo (destaque)", name: "lead", widget: "text", required: true, hint: "O parágrafo de abertura do artigo, exibido em destaque logo abaixo do título." }
+      - { label: "Tempo de leitura", name: "reading_time", widget: "string", required: false, default: "6 min de leitura" }
+      - { label: "Título da caixa do WhatsApp", name: "cta_title", widget: "string", required: false, default: "Ficou alguma dúvida sobre o seu caso?" }
+      - { label: "Texto da caixa do WhatsApp", name: "cta_text", widget: "text", required: false, default: "Conte o que aconteceu pelo WhatsApp. O escritório analisa sua situação e explica os próximos passos." }
+      - { label: "Mensagem do WhatsApp", name: "whatsapp_text", widget: "string", required: false, default: "Olá! Li um artigo no blog e quero uma análise do meu caso. [CL-BLOG01]" }
+      - { label: "Aviso legal", name: "disclaimer", widget: "text", required: false, default: "Este conteúdo tem caráter informativo e não substitui a análise do caso concreto. Requisitos, valores e procedimentos podem variar conforme a situação de cada pessoa e a regra aplicável. Para saber mais sobre o seu caso, é necessária uma avaliação individual." }
+      - { label: "Texto do artigo", name: "body", widget: "markdown", required: true, hint: "Escreva o artigo aqui. Use títulos (##), listas e citações. Não repita o título nem o primeiro parágrafo — eles já estão nos campos acima." }
