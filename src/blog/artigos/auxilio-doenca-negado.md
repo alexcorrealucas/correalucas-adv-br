@@ -1,6 +1,7 @@
 ---
 title: "Auxílio-doença negado: o que fazer"
 date: 2026-12-04
+cover: "/blog/assets/cover-auxilio-doenca-negado.jpg"
 category: "Previdenciário"
 reading_time: "6 min de leitura"
 description: "O auxílio por incapacidade temporária (antigo auxílio-doença) foi negado na perícia? Entenda os motivos mais comuns da negativa e os caminhos para contestar: recurso administrativo, novo pedido e ação judicial."

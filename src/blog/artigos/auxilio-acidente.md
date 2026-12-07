@@ -1,6 +1,7 @@
 ---
 title: "Auxílio-acidente: quem tem direito e como pedir"
 date: 2026-12-05
+cover: "/blog/assets/cover-auxilio-acidente.jpg"
 category: "Previdenciário"
 reading_time: "6 min de leitura"
 description: "O auxílio-acidente é um benefício mensal do INSS de 50% do salário de benefício para quem ficou com sequela permanente após um acidente. Saiba quem tem direito, o valor e como pedir."

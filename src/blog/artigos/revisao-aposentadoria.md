@@ -1,6 +1,7 @@
 ---
 title: "Revisão da aposentadoria: quando vale a pena pedir"
 date: 2026-12-02
+cover: "/blog/assets/cover-revisao-aposentadoria.jpg"
 category: "Previdenciário"
 reading_time: "6 min de leitura"
 description: "O valor da aposentadoria pode estar errado por salários não computados, tempo especial não reconhecido ou erro de cálculo. Saiba quando uma revisão pode ser cabível e por que o prazo de 10 anos precisa de atenção."

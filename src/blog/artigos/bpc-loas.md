@@ -1,6 +1,7 @@
 ---
 title: "BPC/LOAS: quem tem direito ao benefício"
 date: 2026-12-03
+cover: "/blog/assets/cover-bpc-loas.jpg"
 category: "Previdenciário"
 reading_time: "6 min de leitura"
 description: "O BPC/LOAS paga um salário mínimo por mês a idosos a partir de 65 anos e a pessoas com deficiência em situação de baixa renda, sem exigir contribuição ao INSS. Saiba os requisitos e como pedir."
