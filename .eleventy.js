@@ -26,6 +26,11 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/blog/style.css");
   eleventyConfig.addPassthroughCopy("src/blog/assets");
 
+  // Copiar o mapa do site, o robots.txt e a página 404 exatamente como estão.
+  eleventyConfig.addPassthroughCopy("src/sitemap.xml");
+  eleventyConfig.addPassthroughCopy("src/robots.txt");
+  eleventyConfig.addPassthroughCopy("src/404.html");
+
   // Coleção "posts": todos os artigos, do mais recente para o mais antigo.
   eleventyConfig.addCollection("posts", (collectionApi) =>
     collectionApi
