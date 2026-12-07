@@ -23,6 +23,7 @@ collections:
       preview: true
     fields:
       - { label: "Título", name: "title", widget: "string", required: true, hint: "O título que aparece no topo do artigo e na lista do blog." }
+      - { label: "Foto de capa", name: "cover", widget: "image", required: false, hint: "A foto que aparece no cartão do artigo na página do blog, acima do título. Se ficar vazia, o cartão aparece sem foto." }
       - { label: "Data de publicação", name: "date", widget: "datetime", required: true, date_format: "YYYY-MM-DD", time_format: false, hint: "Artigos mais recentes aparecem primeiro na página do blog." }
       - { label: "Categoria", name: "category", widget: "string", required: true, default: "Previdenciário" }
       - { label: "Descrição (Google)", name: "description", widget: "text", required: true, hint: "O resumo que aparece no Google. Até uns 160 caracteres." }
