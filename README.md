@@ -4,7 +4,9 @@ Este é o projeto do site do escritório, pronto para hospedar no **Cloudflare P
 
 O que ele tem:
 
-- **Página inicial** — a mesma landing page do Auxílio-Acidente que já está no ar hoje, sem nenhuma alteração.
+- **Página inicial** (`/`) — a página institucional do escritório: áreas de atuação, destaque do Auxílio-Acidente, sobre o Dr. Alex, prévia do blog, avaliações do Google e contato.
+- **Auxílio-Acidente** (`/auxilio-acidente/`) — a mesma landing page do Auxílio-Acidente que já estava no ar, sem nenhuma alteração, agora no seu próprio endereço.
+- **Produtos** (`/produtos/`) — a lista de produtos do escritório (hoje só o Auxílio-Acidente; novos produtos entram aqui quando novas páginas forem criadas).
 - **Blog** (`/blog/`) — a página do blog e os 4 artigos que já existem, com o mesmo visual de hoje (mesmas cores, logos, botões de WhatsApp e textos).
 - **Painel de administração** (`/admin/`) — uma página onde o dono do site escreve um artigo novo e clica em salvar. O artigo entra no ar sozinho, sem precisar de ninguém e sem mexer em arquivo nenhum.
 
