@@ -25,6 +25,12 @@ header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.97);bo
 nav.main{display:flex;gap:26px;align-items:center}
 nav.main a{color:var(--navy);font-weight:700;font-size:.95rem}
 nav.main a.active{color:var(--gold-dark);border-bottom:2px solid var(--gold)}
+.dropdown{position:relative;padding-bottom:10px;margin-bottom:-10px}
+.dropdown>a::after{content:" ▾";font-size:.75em;color:var(--gold-dark)}
+.submenu{display:none;position:absolute;top:100%;left:50%;transform:translateX(-50%);background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 40px rgba(7,20,37,.14);min-width:230px;padding:8px;z-index:60}
+.dropdown:hover .submenu,.dropdown:focus-within .submenu{display:block}
+.submenu a{display:block;padding:11px 14px;border-radius:8px;color:var(--navy);font-weight:700;font-size:.95rem;white-space:nowrap}
+.submenu a:hover{background:var(--paper)}
 .menu-btn{display:none;background:none;border:0;cursor:pointer;padding:8px}
 .menu-btn svg{width:26px;height:26px}
 /* buttons */
@@ -120,6 +126,9 @@ footer a:hover{color:#fff}
   nav.main.open{display:flex}
   .menu-btn{display:block}
   .header-cta{display:none}
+  .dropdown{padding-bottom:0;margin-bottom:0}
+  .dropdown>a::after{content:""}
+  .submenu{position:static;display:block;transform:none;box-shadow:none;border:0;padding:0 0 0 14px;min-width:0}
   .brand-logo{height:44px}
   .wa-float small{display:none}
 }
@@ -135,7 +144,10 @@ footer a:hover{color:#fff}
     <nav class="main" id="mainNav" aria-label="Navegação principal">
       <a href="/" class="active">Início</a>
       <a href="/#areas">Áreas de Atuação</a>
-      <a href="/produtos/">Produtos</a>
+      <div class="dropdown">
+        <a href="/produtos/">Produtos</a>
+        <div class="submenu"><a href="/auxilio-acidente/">Auxílio-Acidente</a></div>
+      </div>
       <a href="/blog/">Blog</a>
       <a href="/#contato">Contato</a>
     </nav>
