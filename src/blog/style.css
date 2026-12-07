@@ -42,6 +42,12 @@ nav.main{display:flex;gap:26px;align-items:center}
 nav.main a{text-decoration:none;font-weight:700;font-size:.92rem;color:var(--navy)}
 nav.main a:hover{color:var(--gold-dark)}
 nav.main a.active{color:var(--gold-dark)}
+.dropdown{position:relative;padding-bottom:10px;margin-bottom:-10px}
+.dropdown>a::after{content:" ▾";font-size:.75em;color:var(--gold-dark)}
+.submenu{display:none;position:absolute;top:100%;left:50%;transform:translateX(-50%);background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);min-width:230px;padding:8px;z-index:60}
+.dropdown:hover .submenu,.dropdown:focus-within .submenu{display:block}
+.submenu a{display:block;padding:11px 14px;border-radius:8px;color:var(--navy);font-weight:700;font-size:.95rem;white-space:nowrap}
+.submenu a:hover{background:var(--paper)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:13px 22px;border-radius:999px;text-decoration:none;font-weight:800;font-size:.96rem;border:1px solid transparent;transition:.2s;cursor:pointer;text-align:center}
 .btn-wa{background:var(--wa);color:#fff;box-shadow:0 10px 24px rgba(31,170,85,.28)}
 .btn-wa:hover{background:var(--wa-dark)}
@@ -150,6 +156,9 @@ footer a:hover{color:var(--gold-2)}
   nav.main.open{display:flex}
   .menu-btn{display:inline-flex}
   .header-cta{display:none}
+  .dropdown{padding-bottom:0;margin-bottom:0}
+  .dropdown>a::after{content:""}
+  .submenu{position:static;display:block;transform:none;box-shadow:none;border:0;padding:0 0 0 14px;min-width:0}
 }
 @media(max-width:640px){
   .grid,.areas{grid-template-columns:1fr}
