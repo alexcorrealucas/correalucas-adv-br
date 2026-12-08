@@ -7,7 +7,8 @@ O que ele tem:
 - **Página inicial** (`/`) — a página institucional do escritório: áreas de atuação, destaque do Auxílio-Acidente, sobre o Dr. Alex, prévia do blog, avaliações do Google e contato.
 - **Auxílio-Acidente** (`/auxilio-acidente/`) — a mesma landing page do Auxílio-Acidente que já estava no ar, sem nenhuma alteração, agora no seu próprio endereço.
 - **Auxílio-Doença Negado** (`/auxilio-doenca-negado/`) — landing page para quem teve o auxílio-doença negado na perícia do INSS, com os motivos da negativa e os caminhos para contestar.
-- **Produtos** (`/produtos/`) — a lista de produtos do escritório (Auxílio-Acidente e Auxílio-Doença Negado; novos produtos entram aqui quando novas páginas forem criadas).
+- **BPC/LOAS** (`/bpc-loas/`) — landing page para quem teve o BPC/LOAS negado pelo INSS, com os requisitos do benefício e os caminhos para contestar.
+- **Produtos** (`/produtos/`) — a lista de produtos do escritório (Auxílio-Acidente, Auxílio-Doença Negado e BPC/LOAS; novos produtos entram aqui quando novas páginas forem criadas).
 - **Blog** (`/blog/`) — a página do blog e os 4 artigos que já existem, com o mesmo visual de hoje (mesmas cores, logos, botões de WhatsApp e textos).
 - **Painel de administração** (`/admin/`) — uma página onde o dono do site escreve um artigo novo e clica em salvar. O artigo entra no ar sozinho, sem precisar de ninguém e sem mexer em arquivo nenhum.
 
