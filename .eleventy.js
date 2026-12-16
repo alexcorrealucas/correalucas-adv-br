@@ -19,6 +19,9 @@ module.exports = function (eleventyConfig) {
   // Copiar a landing page do BPC/LOAS exatamente como está.
   eleventyConfig.addPassthroughCopy("src/bpc-loas");
 
+  // Copiar a landing page do Método Rota Segura exatamente como está.
+  eleventyConfig.addPassthroughCopy("src/metodo-rota-segura");
+
   // Copiar a página de produtos exatamente como está.
   eleventyConfig.addPassthroughCopy("src/produtos");
 
