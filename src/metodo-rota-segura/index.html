@@ -902,10 +902,22 @@ footer a:hover{text-decoration:underline}
   }
   /* Página A4 (595x842). y medido do topo. */
   function pdfPagina(){
-    var ops=[];
+    var ops=[],links=[];
     function cor(c){ return c.map(function(v){return v.toFixed(3);}).join(' '); }
     return {
       ops:ops,
+      links:links,
+      botao:function(x,y,w,h,rotulo,url){
+        var r=11,x2=x+w,y2=y+h,k=r*0.5523;
+        function pt(px,py){ return px.toFixed(1)+' '+(842-py).toFixed(1); }
+        ops.push(cor(VERDE)+' rg '+pt(x+r,y)+' m '+pt(x2-r,y)+' l '+
+          pt(x2-r+k,y)+' '+pt(x2,y+r-k)+' '+pt(x2,y+r)+' c '+
+          pt(x2,y2-r)+' l '+pt(x2,y2-r+k)+' '+pt(x2-r+k,y2)+' '+pt(x2-r,y2)+' c '+
+          pt(x+r,y2)+' l '+pt(x+r-k,y2)+' '+pt(x,y2-r+k)+' '+pt(x,y2-r)+' c '+
+          pt(x,y+r)+' l '+pt(x,y+r-k)+' '+pt(x+r-k,y)+' '+pt(x+r,y)+' c f');
+        this.texto(rotulo,x+w/2,y+h/2+5.5,'F2',14.5,BRANCO,'centro');
+        links.push({x:x,y:y,w:w,h:h,url:url});
+      },
       ret:function(x,y,w,h,preenchimento,contorno,espessura){
         var op='';
         if(preenchimento) op+=cor(preenchimento)+' rg ';
@@ -935,10 +947,17 @@ footer a:hover{text-decoration:underline}
   var NAVY=[0.039,0.102,0.184],NAVY2=[0.063,0.149,0.247],GOLD=[0.725,0.592,0.357],
       GOLD2=[0.804,0.698,0.478],GOLDD=[0.604,0.490,0.247],BRANCO=[1,1,1],
       PAPEL=[0.973,0.969,0.957],TINTA=[0.094,0.133,0.188],MUTED=[0.365,0.408,0.475],
-      LINHA=[0.902,0.882,0.839],TRILHA=[0.925,0.898,0.839];
+      LINHA=[0.902,0.882,0.839],TRILHA=[0.925,0.898,0.839],VERDE=[0.063,0.549,0.290];
 
-  function montarRelatorioPDF(r,logoJpeg,dataStr){
+  function whatsappRelatorioURL(r){
+    var texto='Olá, fiz o Diagnóstico Preliminar do Método Rota Segura [CL-RS01]. Meu resultado foi '+r.pct+'% (nível '+r.nivel+'), com 30 de 30 perguntas respondidas. Pilares prioritários: '+r.prioridades.map(function(p){return p.nome+' ('+p.pct+'%)';}).join(', ')+'. Gostaria de solicitar atendimento para comentar o diagnóstico.';
+    return 'https://wa.me/5541988056672?text='+encodeURIComponent(texto);
+  }
+
+  function montarRelatorioPDF(r,logoJpeg,dataStr,opts){
+    opts=opts||{};
     var paginas=[];
+    var urlWhats=whatsappRelatorioURL(r);
     /* --- Capa --- */
     var p=pdfPagina();
     p.ret(0,0,595,842,NAVY);
@@ -953,8 +972,11 @@ footer a:hover{text-decoration:underline}
     p.ret(145,404,305,104,NAVY2,[0.35,0.43,0.55],1);
     p.texto(r.pct+'%',297.5,462,'F4',46,GOLD2,'centro');
     p.texto('ÍNDICE DE MATURIDADE · NÍVEL '+r.nivel.toUpperCase(),297.5,490,'F2',10.5,GOLD2,'centro');
-    p.paragrafo('Relatório gerado em '+dataStr+', no seu navegador, a partir das respostas aos 30 pontos de controle. Nenhum dado foi enviado ao escritório para gerar este arquivo.',
-      87.5,556,420,'F1',10.5,[0.82,0.86,0.91],16,'centro');
+    p.paragrafo(opts.exemplo?
+      'Exemplo ilustrativo gerado para aprovação do modelo. No uso real, este relatório é produzido no navegador do visitante, a partir das respostas dele aos 30 pontos de controle, sem envio de dados ao escritório.':
+      'Relatório gerado em '+dataStr+', no seu navegador, a partir das respostas aos 30 pontos de controle. Nenhum dado foi enviado ao escritório para gerar este arquivo.',
+      87.5,548,420,'F1',10.5,[0.82,0.86,0.91],16,'centro');
+    p.botao(127.5,618,340,50,'Solicitar atendimento no WhatsApp',urlWhats);
     p.texto('Corrêa Lucas Advocacia · Dr. Alex Corrêa Lucas — OAB/PR 109.159',297.5,764,'F1',9.5,[0.72,0.78,0.86],'centro');
     p.texto('São José dos Pinhais · Curitiba · online em todo o Brasil · WhatsApp (41) 98805-6672',297.5,782,'F1',9.5,[0.72,0.78,0.86],'centro');
     paginas.push(p);
@@ -963,10 +985,10 @@ footer a:hover{text-decoration:underline}
     p=pdfPagina();
     p.ret(0,0,595,842,PAPEL);
     p.ret(0,0,595,6,GOLD);
-    p.texto('RESULTADO POR PILAR',56,64,'F2',9.5,GOLDD);
+    p.texto(opts.exemplo?'RESULTADO POR PILAR · EXEMPLO ILUSTRATIVO':'RESULTADO POR PILAR',56,64,'F2',9.5,GOLDD);
     p.texto('Onde a operação está exposta',56,98,'F4',27,NAVY);
     var y=126;
-    y+=p.paragrafo('Cada pilar reúne 3 pontos de controle respondidos como Sim, Parcial ou Não. O índice geral é a média dos 10 pilares: '+r.pct+'% — nível '+r.nivel+' (faixa de '+FAIXAS[r.nivel]+').',
+    y+=p.paragrafo('Cada pilar reúne 3 pontos de controle respondidos como Sim, Parcial ou Não. O índice geral é a média dos 10 pilares: '+(opts.exemplo?'neste exemplo, ':'')+r.pct+'% — nível '+r.nivel+' (faixa de '+FAIXAS[r.nivel]+').',
       56,y,483,'F1',11,MUTED,17);
     y+=26;
     r.porPilar.forEach(function(pilar,i){
@@ -982,11 +1004,11 @@ footer a:hover{text-decoration:underline}
     y+=30;
     var fortes=r.porPilar.filter(function(x){return x.pct>=67;}).map(function(x){return x.nome.toLowerCase();});
     var fracos=r.prioridades.map(function(x){return x.nome.toLowerCase();});
-    var leitura='Leitura do resultado: ';
+    var leitura=opts.exemplo?'Leitura do exemplo: ':'Leitura do resultado: ';
     if(fortes.length) leitura+='a operação apresenta controles mais consistentes em '+fortes.join(', ')+', mas ';
     leitura+='os pilares de '+fracos.join(', ')+' concentram a exposição. São eles que merecem atenção primeiro — antes de virarem processo, multa, sinistro sem prova ou margem desconhecida.';
     p.paragrafo(leitura,56,y,483,'F1',11,TINTA,17);
-    p.texto('Relatório do Diagnóstico Preliminar Rota Segura',56,800,'F1',8.5,MUTED);
+    p.texto('Relatório do Diagnóstico Preliminar Rota Segura'+(opts.exemplo?' · exemplo ilustrativo':''),56,800,'F1',8.5,MUTED);
     p.texto('Página 2 de 3',539,800,'F1',8.5,MUTED,'direita');
     paginas.push(p);
 
@@ -994,14 +1016,14 @@ footer a:hover{text-decoration:underline}
     p=pdfPagina();
     p.ret(0,0,595,842,PAPEL);
     p.ret(0,0,595,6,GOLD);
-    p.texto('PRIORIDADES E PRÓXIMOS PASSOS',56,64,'F2',9.5,GOLDD);
+    p.texto(opts.exemplo?'PRIORIDADES E PRÓXIMOS PASSOS · EXEMPLO ILUSTRATIVO':'PRIORIDADES E PRÓXIMOS PASSOS',56,64,'F2',9.5,GOLDD);
     p.texto('Os 3 pilares prioritários',56,98,'F4',27,NAVY);
     y=132;
     r.prioridades.forEach(function(pilar,i){
       p.texto((i+1)+' · '+pilar.nome+' — '+pilar.pct+'%',56,y,'F4',16,NAVY);
       y+=8;
       y+=p.paragrafo(LEITURAS[pilar.nome]||'',56,y+16,483,'F1',11,MUTED,17);
-      y+=26;
+      y+=20;
     });
     p.texto('Próximos passos',56,y,'F4',19,NAVY);
     y+=12;
@@ -1012,9 +1034,11 @@ footer a:hover{text-decoration:underline}
     ].forEach(function(item){
       p.texto('•',56,y+16,'F2',11,GOLDD);
       y+=p.paragrafo(item,74,y+16,465,'F1',11,TINTA,17);
-      y+=8;
+      y+=6;
     });
-    y+=10;
+    y+=16;
+    p.botao(56,y,483,50,'Solicitar atendimento no WhatsApp',urlWhats);
+    y+=74;
     p.ret(56,y-14,483,86,[1,0.992,0.965],LINHA,1);
     p.paragrafo('Aviso: este relatório é um diagnóstico preliminar e informativo, baseado nas respostas fornecidas na autoavaliação. Ele não substitui a análise documental nem o parecer jurídico sobre a empresa, os contratos e a operação, e não constitui promessa ou garantia de resultado. Conteúdo em conformidade com o Código de Ética e Disciplina da OAB e o Provimento nº 205/2021 do Conselho Federal da OAB.',
       72,y+4,451,'F1',9,MUTED,13.5);
@@ -1029,9 +1053,20 @@ footer a:hover{text-decoration:underline}
     obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
     obj(2,'<< /Type /Pages /Kids ['+kids+'] /Count '+paginas.length+' >>');
     var fontes='<< /F1 9 0 R /F2 10 0 R /F3 11 0 R /F4 12 0 R >>';
+    var proxObj=logoJpeg?14:13;
     paginas.forEach(function(pg,i){
       var recursos='<< /Font '+fontes+(logoJpeg?' /XObject << /Im1 13 0 R >>':'')+' >>';
-      obj(3+i*2,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources '+recursos+' /Contents '+(4+i*2)+' 0 R >>');
+      var anotacoes='';
+      if(pg.links.length){
+        var refs=[];
+        pg.links.forEach(function(l){
+          var n=proxObj++;
+          refs.push(n+' 0 R');
+          obj(n,'<< /Type /Annot /Subtype /Link /Rect ['+l.x.toFixed(1)+' '+(842-l.y-l.h).toFixed(1)+' '+(l.x+l.w).toFixed(1)+' '+(842-l.y).toFixed(1)+'] /Border [0 0 0] /A << /S /URI /URI ('+pdfEsc(l.url)+') >> >>');
+        });
+        anotacoes=' /Annots ['+refs.join(' ')+']';
+      }
+      obj(3+i*2,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources '+recursos+' /Contents '+(4+i*2)+' 0 R'+anotacoes+' >>');
       var stream=pg.ops.join('\n');
       obj(4+i*2,{dict:'<< /Length '+stream.length+' >>',stream:stream});
     });
@@ -1048,7 +1083,7 @@ footer a:hover{text-decoration:underline}
     function empurrar(bytes){ partes.push(bytes); pos+=bytes.length; }
     function empurrarTexto(t){ empurrar(new Uint8Array(pdfBytes(t))); }
     empurrarTexto('%PDF-1.4\n%\xe2\xe3\xcf\xd3\n');
-    var total=logoJpeg?13:12;
+    var total=proxObj-1;
     for(var n=1;n<=total;n++){
       offsets[n]=pos;
       empurrarTexto(n+' 0 obj\n');
