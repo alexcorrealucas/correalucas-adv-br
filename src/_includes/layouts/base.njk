@@ -10,7 +10,25 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=2">
 <link rel="icon" href="assets/logo-header.png">
-</head>
+<link rel="canonical" href="https://correalucas.adv.br{{ page.url }}">
+<meta property="og:type" content="{% if category %}article{% else %}website{% endif %}">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Corrêa Lucas Advocacia">
+<meta property="og:title" content="{{ meta_title or title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:url" content="https://correalucas.adv.br{{ page.url }}">
+<meta property="og:image" content="https://correalucas.adv.br/blog/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Corrêa Lucas Advocacia — São José dos Pinhais, Curitiba e online">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ meta_title or title }}">
+<meta name="twitter:description" content="{{ description }}">
+<meta name="twitter:image" content="https://correalucas.adv.br/blog/assets/og-image.jpg">
+{% if category %}<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://correalucas.adv.br/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://correalucas.adv.br/blog/"},{"@type":"ListItem","position":3,"name":{{ category | dump | safe }},"item":"https://correalucas.adv.br/blog/"},{"@type":"ListItem","position":4,"name":{{ title | dump | safe }},"item":"https://correalucas.adv.br{{ page.url }}"}]}
+</script>
+{% endif %}</head>
 <body>
 <div class="top-line"></div>
 <header class="site">
@@ -63,7 +81,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      Corrêa Lucas Advocacia · OAB/PR 109.159 · Conteúdo informativo — não substitui a análise do caso concreto.
+      Corrêa Lucas Advocacia · OAB/PR 109.159 · Conteúdo informativo — não substitui a análise do caso concreto. · <a href="/privacidade/">Política de Privacidade</a>
     </div>
   </div>
 </footer>

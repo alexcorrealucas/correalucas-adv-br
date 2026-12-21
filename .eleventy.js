@@ -37,12 +37,26 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/robots.txt");
   eleventyConfig.addPassthroughCopy("src/404.html");
 
+  // Copiar a página de privacidade exatamente como está.
+  eleventyConfig.addPassthroughCopy("src/privacidade");
+
   // Coleção "posts": todos os artigos, do mais recente para o mais antigo.
   eleventyConfig.addCollection("posts", (collectionApi) =>
     collectionApi
       .getFilteredByTag("artigos")
       .sort((a, b) => b.date - a.date)
   );
+
+  // Gravar a imagem de compartilhamento (Open Graph) 1200x630 no site
+  // gerado, a partir do base64 em src/og-image-base64.js.
+  eleventyConfig.on("eleventy.after", async ({ dir }) => {
+    const fs = require("fs");
+    const path = require("path");
+    const base64 = require("./src/og-image-base64.js");
+    const destino = path.join(dir.output, "blog", "assets", "og-image.jpg");
+    fs.mkdirSync(path.dirname(destino), { recursive: true });
+    fs.writeFileSync(destino, Buffer.from(base64, "base64"));
+  });
 
   return {
     dir: {
